@@ -1,10 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/utils/supabase";
 import { ServicePageLayout, type ServicePageData } from "@/components/service-page";
 import { Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/services/$slug")({
+  beforeLoad: ({ params }) => {
+    if (params.slug === "custom-furniture") {
+      throw redirect({ to: "/services/$slug", params: { slug: "furniture" }, statusCode: 301 });
+    }
+  },
   head: ({ match }) => {
     const slug = match.params.slug;
     const formattedTitle = slug
@@ -44,10 +49,6 @@ export const Route = createFileRoute("/services/$slug")({
       furniture: {
         title: "Bespoke Handcrafted Furniture Store in Bangalore | Studio Young Designs",
         desc: "Handcrafted solid teakwood dining tables, custom sofas, consoles, and credenzas made in our Bangalore atelier since 1981.",
-      },
-      "custom-furniture": {
-        title: "Custom Furniture Atelier in Bangalore | Studio Young Designs",
-        desc: "Bespoke architectural furniture made with natural veneers, solid hardwoods, and precision joinery in Bangalore.",
       },
       "office-furniture": {
         title: "Executive Office & Workstation Furniture in Bangalore | Studio Young Designs",
@@ -207,22 +208,6 @@ const FALLBACK_SERVICES: Record<string, any> = {
           "Italian leather, high-density comfort foam, and handcrafted solid hardwood frames.",
         size: "half",
         theme: "dark",
-      },
-    ],
-  },
-  "custom-furniture": {
-    slug: "custom-furniture",
-    title: "Custom Furniture Atelier",
-    short_desc: "Bespoke architectural furniture made with natural veneers and solid joinery.",
-    description:
-      "Our Bangalore atelier crafts one-of-a-kind furniture pieces tailored precisely to your interior architecture. We blend traditional joinery with German soft-close fittings.",
-    image_url: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=80",
-    features: [
-      {
-        title: "Custom Credenzas & Consoles",
-        description: "Fluted wood details, brass hardware, and integrated wire management.",
-        size: "half",
-        theme: "light",
       },
     ],
   },
